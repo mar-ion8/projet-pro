@@ -123,8 +123,21 @@ def run_colmap(base, views, size=960, max_features=8192, peak=0.005):
 
     maps = pycolmap.incremental_mapping(db, views, sparse, options=mapping_options())
     export_models(maps, sparse)
-    return maps
+    return maps, sparse
 
+def densification(mvs_path, sparse_path, img_path ):
+
+    """
+    densification du nuage de points éparse créé en amont
+    :param mvs_path: workspace
+    :param sparse_path: emplacement des fichiers binaires constituant le nuage de points éparse
+    :param img_path: emplacement des images équirectangulaires
+    """
+
+    pycolmap.undistort_images(mvs_path, sparse_path, img_path)
+    pycolmap.patch_match_stereo(mvs_path)
+    pycolmap.stereo_fusion(mvs_path / "dense.ply", mvs_path)
+    print('fini :3')
 
 
 if __name__ == "__main__":
@@ -140,4 +153,5 @@ if __name__ == "__main__":
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     views = insv_to_views(a.insv, out / "views", fps=a.fps, size=a.size)
-    run_colmap(out, views, size=a.size, max_features=a.max_features, peak=a.peak)
+    maps, sparse = run_colmap(out, views, size=a.size, max_features=a.max_features, peak=a.peak)
+    densification(out / 'dense', sparse, views)
