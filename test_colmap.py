@@ -8,11 +8,11 @@ from pathlib import Path
 os.environ["PATH"] += os.pathsep + r"C:/Users/ambri/anaconda3/envs/projet_hydracos/Library/bin"
 
 # Vues prises dans CHAQUE fisheye : nom -> (debut, fin) en degrés.
-# 12 vues --> passage en xx vues pour récupérer az manquant
-#param à tester ?
-VIEWS = {"c":   (0,    0), "l":  (-55,   0), "r":  (55,   0), "u":  (0,  55),
-    "d":   (0,  -55)}
-
+VIEWS = {"c":   (0,    0),
+         "l":  (-55,   0),
+         "r":  (55,   0),
+         "u":  (0,  55),
+         "d":   (0,  -55)}
 
 def insv_to_views(insv, out_dir, fps = 4, fov = 198.5, size=960):
     """
